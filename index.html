@@ -92,8 +92,10 @@
         }
         .nav-links {
             display: flex;
-            gap: 2.5rem;
+            gap: 2rem;
             list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
         }
         .nav-links a {
             text-decoration: none;
@@ -117,6 +119,10 @@
             transition: all 0.3s ease;
             font-size: 0.9rem;
             box-shadow: 0 4px 14px rgba(11, 42, 74, 0.25);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
         .btn-primary:hover {
             transform: translateY(-3px);
@@ -132,6 +138,10 @@
             color: #0B2A4A;
             transition: 0.3s;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
         .btn-outline:hover {
             background: #0B2A4A;
@@ -268,6 +278,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 48px;
+            margin-bottom: 32px;
         }
         .about-text {
             flex: 2;
@@ -285,9 +296,14 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             border: 1px solid #B8D1E8;
         }
+        .info-card h3 {
+            margin-bottom: 16px;
+            color: #0A1C2F;
+        }
         .info-row {
             display: flex;
             justify-content: space-between;
+            gap: 16px;
             border-bottom: 1px solid #D6E6F5;
             padding: 14px 0;
             color: #2C3E50;
@@ -401,6 +417,101 @@
             display: block;
             margin-bottom: 4px;
             font-size: 1.05rem;
+        }
+
+        /* ===== RESEARCH & PUBLICATIONS ===== */
+        .publication-card {
+            background: white;
+            border-radius: 28px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(11, 42, 74, 0.06);
+            border: 1px solid #B8D1E8;
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+        }
+        .publication-card:hover {
+            transform: translateY(-5px);
+            border-color: #1A5276;
+            box-shadow: 0 20px 36px -12px rgba(11, 42, 74, 0.18);
+        }
+        .pub-icon {
+            background: #E3EEFA;
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #1A5276;
+            flex-shrink: 0;
+        }
+        .pub-body {
+            flex: 1;
+        }
+        .pub-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .pub-badge {
+            font-size: 0.8rem;
+            color: #1A5276;
+            font-weight: 600;
+            background: #E3EEFA;
+            padding: 5px 14px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pub-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0A1C2F;
+            line-height: 1.35;
+            margin-bottom: 12px;
+        }
+        .pub-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .pub-title a:hover {
+            color: #1A5276;
+        }
+        .pub-authors {
+            font-size: 0.95rem;
+            color: #2C3E50;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+        .pub-authors strong {
+            color: #0B2A4A;
+            background: rgba(26, 82, 118, 0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+        .pub-abstract {
+            color: #3A4E6B;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .pub-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .pub-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
         }
 
         .skills-category {
@@ -712,6 +823,16 @@
                 flex-direction: column;
                 gap: 20px;
             }
+            .nav-links {
+                gap: 1.2rem;
+            }
+            .publication-card {
+                flex-direction: column;
+                padding: 24px;
+            }
+            .pub-title {
+                font-size: 1.25rem;
+            }
             .contact-wrapper {
                 padding: 28px;
                 flex-direction: column;
@@ -748,6 +869,7 @@
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#publications">Research</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#events">Events</a></li>
             <li><a href="#photography">Gallery</a></li>
@@ -783,22 +905,22 @@
         <h2 class="section-title" data-aos="fade-up">About Me</h2>
         <div class="about-grid">
             <div class="about-text" data-aos="fade-up">
-                <p style="font-size:1rem; line-height:1.7; margin-bottom:24px; color:#1F2F40;">I'm Al Sami Chowdhury, a  B.Sc. Textile Engineering student at Northern University Bangladesh, specializing in Apparel Manufacturing Technology (AMT). I'm passionate about Industrial Engineering, garment manufacturing, process improvement, and AI applications in textiles. Alongside my studies, I'm active in university clubs, enjoy photography and web development, and am preparing for an Industrial Engineering internship to build a successful career in the apparel industry.</p>
+                <p style="font-size:1rem; line-height:1.7; margin-bottom:24px; color:#1F2F40;">I'm Al Sami Chowdhury, a B.Sc. Textile Engineering student at Northern University Bangladesh, specializing in Apparel Manufacturing Technology (AMT). I'm passionate about Industrial Engineering, garment manufacturing, process improvement, and AI applications in textiles. Alongside my studies, I'm active in university clubs, enjoy photography and web development, and am preparing for an Industrial Engineering internship to build a successful career in the apparel industry.</p>
             </div>
-           
         </div>
-        <p> 
+
         <div class="info-card" data-aos="fade-up">
-                <h3><i class="fas fa-user-circle"></i> Personal Info</h3>
-                <div class="info-row"><span>Birthday:</span><span>16 August 2005</span></div>
-                <div class="info-row"><span>Phone:</span><span>+8801741443807</span></div>
-                <div class="info-row"><span>Present City:</span><span>Nikunjo-2, Khilkhet, Dhaka</span></div>
-                <div class="info-row"><span>Home Town:</span><span>Madbarhat, Mirsarai, Chattogram</span></div>
-                <div class="info-row"><span>Blood Group:</span><span>B(+)ve</span></div>
-                <div class="info-row"><span>Degree:</span><span>Bachelor (Ongoing)</span></div>
-                <div class="info-row"><span>Language Proficiency:</span><span>Bengali (Native),English (Professional),Hindi (Basic) </span></div>
-                <div class="info-row"><span>Hobbies & Interests:</span><span>Photography · Anime · Music · Movies ·Tech· Travel</span></div>
-            </div> </p>
+            <h3><i class="fas fa-user-circle"></i> Personal Info</h3>
+            <div class="info-row"><span>Birthday:</span><span>16 August 2005</span></div>
+            <div class="info-row"><span>Phone:</span><span>+8801741443807</span></div>
+            <div class="info-row"><span>Present City:</span><span>Nikunjo-2, Khilkhet, Dhaka</span></div>
+            <div class="info-row"><span>Home Town:</span><span>Madbarhat, Mirsarai, Chattogram</span></div>
+            <div class="info-row"><span>Blood Group:</span><span>B(+)ve</span></div>
+            <div class="info-row"><span>Degree:</span><span>Bachelor (Ongoing)</span></div>
+            <div class="info-row"><span>Language Proficiency:</span><span>Bengali (Native), English (Professional), Hindi (Basic)</span></div>
+            <div class="info-row"><span>Hobbies & Interests:</span><span>Photography · Anime · Music · Movies · Tech · Travel</span></div>
+        </div>
+
         <!-- Education Section with Custom Logos -->
         <div class="separated-section" data-aos="fade-up">
             <h3><i class="fas fa-graduation-cap"></i> Education</h3>
@@ -807,7 +929,7 @@
                 <div class="edu-details">
                     <h4>Bachelor of Science in Textile Engineering (Ongoing)</h4>
                     <p>Northern University Bangladesh</p>
-                    <p> Student ID: 30230300988 | Current Semester: 10th (Fall-26)</p>
+                    <p>Student ID: 30230300988 | Current Semester: 10th (Fall-26)</p>
                     <p>Year: 2023 - Present</p>
                 </div>
             </div>
@@ -834,14 +956,19 @@
             <h3><i class="fas fa-users"></i> Leadership & Memberships</h3>
             <div class="leadership-item">
                 <div class="leadership-logo"><img src="https://i.postimg.cc/SszztQ0J/club-logo.png" alt="NUB Textile Club"></div>
-                <div class="leadership-text"><strong>NUB Textile Club</strong> Media & Communication Advisor. (June 26- Present) <p>Formal Media & Communication Secretary. (June 25 – June 26) </p>
-</div>
+                <div class="leadership-text">
+                    <strong>NUB Textile Club</strong>
+                    Media & Communication Advisor. (June 26 - Present)
+                    <p>Formal Media & Communication Secretary. (June 25 – June 26)</p>
+                </div>
             </div>
             <div class="leadership-item">
                 <div class="leadership-logo"><img src="https://i.postimg.cc/FzBy2kYG/470588863-122098611542687781-1474600131869159417-n.jpg" alt="NUB Film and Photography Club"></div>
-                <div class="leadership-text"><strong>NUB Film & Photography Club</strong>	Assistant General Secretary (March-26-Present)<p>Sub- Executive Member (January 25 – December 26)</p>
- 
- </div>
+                <div class="leadership-text">
+                    <strong>NUB Film & Photography Club</strong>
+                    Assistant General Secretary (March-26 - Present)
+                    <p>Sub-Executive Member (January 25 – December 26)</p>
+                </div>
             </div>
             <div class="leadership-item">
                 <div class="leadership-logo"><img src="https://i.postimg.cc/h4ppLftX/524052670-1176097667883125-2852707234618097126-n.jpg" alt="Excellence Bangladesh"></div>
@@ -871,6 +998,42 @@
                     <h4>Participant Certificate – Poster Presentation Competition</h4>
                     <p>NUB Textile Day (2025). Presented innovative textile research and design concepts at university-level competition.</p>
                     <span class="award-year"><i class="far fa-calendar-alt"></i> 2025</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESEARCH & PUBLICATIONS ===== -->
+    <section id="publications">
+        <h2 class="section-title" data-aos="fade-up">Research & Publications</h2>
+        <div class="publication-card" data-aos="fade-up">
+            <div class="pub-icon"><i class="fas fa-book-open"></i></div>
+            <div class="pub-body">
+                <div class="pub-badges">
+                    <span class="pub-badge"><i class="fas fa-journal-whills"></i> Journal of Natural Science and Textile Technology (JNSTT)</span>
+                    <span class="pub-badge"><i class="far fa-calendar-alt"></i> Vol. 05, Issue 01 · December 2026</span>
+                </div>
+                <h3 class="pub-title">
+                    <a href="https://nub.ac.bd/journal/jnstt-nubtex/article/creating-a-sustainability-metric-for-the-bangladesh-textile-industry-a-first-ste-cmxgeriwj0004r67cenyo5plk" target="_blank" rel="noopener noreferrer">
+                        Creating a Sustainability Metric for the Bangladesh Textile Industry: A First Step Towards Assessing Sustainable Development
+                    </a>
+                </h3>
+                <p class="pub-authors">
+                    <strong>Authors:</strong> Md. Himel Mahmud, Kazi Zahirul Haque, <strong>Al Sami Chowdhury</strong>, Sukanna Hanif Orni, and Md. Ariful Islam
+                </p>
+                <p class="pub-abstract">
+                    Proposes a hierarchical sustainability assessment metric tailored for Bangladesh's textile sector based on Triple Bottom Line thinking and multi-criteria decision-making logic. The framework organizes 48 quantifiable indicators across environmental, social, and economic domains with weighted priorities for systematic factory-level evaluation.
+                </p>
+                <div class="pub-tags">
+                    <span class="skill-tag">Sustainability Metric</span>
+                    <span class="skill-tag">Triple Bottom Line</span>
+                    <span class="skill-tag">Bangladesh Textile Industry</span>
+                    <span class="skill-tag">DOI: 10.68902/30069750.02651.007.2v</span>
+                </div>
+                <div class="pub-actions">
+                    <a href="https://nub.ac.bd/journal/jnstt-nubtex/article/creating-a-sustainability-metric-for-the-bangladesh-textile-industry-a-first-ste-cmxgeriwj0004r67cenyo5plk" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Read Full Paper
+                    </a>
                 </div>
             </div>
         </div>
